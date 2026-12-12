@@ -30,9 +30,11 @@
 #
 loadplugin Mail::SpamAssassin::Plugin::URIDNSBL
 
+<% if $hashcash_enabled { -%>
 # Hashcash - perform hashcash verification.
 #
 loadplugin Mail::SpamAssassin::Plugin::Hashcash
+<% } -%>
 
 # SPF - perform SPF verification.
 #

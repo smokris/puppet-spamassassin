@@ -381,6 +381,9 @@
 #   Enable the Rule2XSBody plugin. Compile ruleset to native code with
 #   sa-compile. Requires re2c and gcc packages (not managed in this module)
 #
+# @param hashcash_enabled
+#   Enable/disable the Hashcash plugin.
+#
 # @param custom_rules
 #   Define custom rules. This is a hash of hashes. The key for the outer hash is
 #   the spamassassin rule name, the inner hash for each entry should contain the
@@ -531,6 +534,8 @@ class spamassassin (
   # DKIM plugin, see Mail::SpamAssassin::Plugin::DKIM(3)
   Boolean           $dkim_enabled = true,
   Optional[Integer] $dkim_timeout = undef,
+  # Hashcash:
+  Boolean           $hashcash_enabled = true,
   # Rule2XSBody plugin
   Boolean $rules2xsbody_enabled = false,
   # custom rules

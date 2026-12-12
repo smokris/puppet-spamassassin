@@ -143,6 +143,7 @@ The following parameters are available in the `spamassassin` class:
 * [`dkim_enabled`](#-spamassassin--dkim_enabled)
 * [`dkim_timeout`](#-spamassassin--dkim_timeout)
 * [`rules2xsbody_enabled`](#-spamassassin--rules2xsbody_enabled)
+* [`hashcash_enabled`](#-spamassassin--hashcash_enabled)
 * [`custom_rules`](#-spamassassin--custom_rules)
 * [`custom_config`](#-spamassassin--custom_config)
 
@@ -1178,6 +1179,14 @@ Enable the Rule2XSBody plugin. Compile ruleset to native code with
 sa-compile. Requires re2c and gcc packages (not managed in this module)
 
 Default value: `false`
+
+##### <a name="-spamassassin--hashcash_enabled"></a>`hashcash_enabled`
+
+Data type: `Boolean`
+
+Enable/disable the Hashcash plugin.
+
+Default value: `true`
 
 ##### <a name="-spamassassin--custom_rules"></a>`custom_rules`
 

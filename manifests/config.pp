@@ -139,6 +139,7 @@ class spamassassin::config {
     shortcircuit_all_trusted           => $spamassassin::shortcircuit_all_trusted,
     dkim_enabled                       => $spamassassin::dkim_enabled,
     dkim_timeout                       => $spamassassin::dkim_timeout,
+    hashcash_enabled                   => $spamassassin::hashcash_enabled,
     custom_rules                       => $spamassassin::custom_rules,
     custom_config                      => $spamassassin::custom_config,
   }
@@ -149,7 +150,7 @@ class spamassassin::config {
 
   file { "${spamassassin::configdir}/init.pre":
     ensure => file,
-    source => 'puppet:///modules/spamassassin/init.pre',
+    content => epp('spamassassin/init.pre.epp',$local_cf_context),
   }
 
   $v310_context = {
